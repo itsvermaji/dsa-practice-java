@@ -3,8 +3,6 @@ package org.example;
 import java.io.*;
 import java.util.Scanner;
 
-
-
 public class Main {
     public static String outputFile = "Output.txt";
     public static String inputFile = "Input.txt";
@@ -17,7 +15,7 @@ public class Main {
         PrintStream o = new PrintStream(outputFile);
         System.setOut(o);
 
-        new Solution1(sc).solve();
+        new File1(sc).solve();
 
     }
 }

@@ -1,24 +1,13 @@
 package org.example.util.algos.graphs;
 
-import org.example.Solution;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Graphs extends Solution {
+public class Graphs {
+    Scanner sc;
     public Graphs(Scanner sc) {
-        super(sc);
-        this.sc = sc;
-
-    }
-
-    @Override
-    public void solve() {
-
-
-
-
+        sc = new Scanner(System.in);
     }
 
     public void unweightedGraphInput() {

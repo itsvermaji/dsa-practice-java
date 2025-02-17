@@ -2,8 +2,8 @@ package org.example;
 
 import java.util.Scanner;
 
-public class Solution4 extends Solution {
-    public Solution4(Scanner sc) {
+public class File4 extends File {
+    public File4(Scanner sc) {
         super(sc);
         this.sc = sc;
 

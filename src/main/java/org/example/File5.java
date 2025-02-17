@@ -1,10 +1,9 @@
 package org.example;
 
-import java.util.Arrays;
 import java.util.Scanner;
 
-public class Solution3 extends Solution{
-    public Solution3(Scanner sc) {
+public class File5 extends File {
+    public File5(Scanner sc) {
         super(sc);
         this.sc = sc;
 
@@ -12,7 +11,6 @@ public class Solution3 extends Solution{
 
     @Override
     public void solve() {
-        String s = "";
-    }
 
+    }
 }

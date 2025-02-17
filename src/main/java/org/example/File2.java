@@ -3,8 +3,8 @@ package org.example;
 import java.util.*;
 
 
-public class Solution2 extends Solution {
-    public Solution2(Scanner sc) {
+public class File2 extends File {
+    public File2(Scanner sc) {
         super(sc);
         this.sc = sc;
 
@@ -14,6 +14,8 @@ public class Solution2 extends Solution {
 
     @Override
     public void solve() {
+
     }
+
 
 }
