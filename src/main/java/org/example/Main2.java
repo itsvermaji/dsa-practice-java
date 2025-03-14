@@ -1,6 +1,8 @@
 package org.example;
 
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.PrintStream;
 import java.util.Scanner;
 
 public class Main2 {
@@ -9,11 +11,11 @@ public class Main2 {
     private static Scanner sc;
 
     public static void main(String[] args) throws FileNotFoundException {
-//        FileInputStream stream = new FileInputStream(inputFile);
-//        System.setIn(stream);
-//
-//        PrintStream o = new PrintStream(outputFile);
-//        System.setOut(o);
+        FileInputStream stream = new FileInputStream(inputFile);
+        System.setIn(stream);
+
+        PrintStream o = new PrintStream(outputFile);
+        System.setOut(o);
 
         sc = new Scanner(System.in);
 

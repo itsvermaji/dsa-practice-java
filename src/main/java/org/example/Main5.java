@@ -1,7 +1,9 @@
 package org.example;
 
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.util.Scanner;
+import java.io.PrintStream;
+import java.util.*;
 
 public class Main5 {
     public static String outputFile = "Output.txt";
@@ -9,11 +11,11 @@ public class Main5 {
     private static Scanner sc;
 
     public static void main(String[] args) throws FileNotFoundException {
-//        FileInputStream stream = new FileInputStream(inputFile);
-//        System.setIn(stream);
-//
-//        PrintStream o = new PrintStream(outputFile);
-//        System.setOut(o);
+        FileInputStream stream = new FileInputStream(inputFile);
+        System.setIn(stream);
+
+        PrintStream o = new PrintStream(outputFile);
+        System.setOut(o);
 
         sc = new Scanner(System.in);
 
@@ -21,22 +23,7 @@ public class Main5 {
     }
 
     public static void solve() {
-        int t = sc.nextInt();
-        while (t-- > 0) {
-            String n = sc.next();
-            String str = sc.next();
-
-            long cnt1 = str.chars().mapToObj(i -> (char) i).filter(chr -> chr == '_').count();
-            long cnt2 = str.chars().mapToObj(i -> (char) i).filter(chr -> chr == '-').count();
-
-            long ans = 0;
-            if(cnt1 > 1 && cnt2 > 0) {
-                ans = (cnt1 / 2) * (cnt1 / 2 + (cnt1 % 2)) * cnt2;
-            }
-
-            System.out.println(ans);
-        }
-
+        Integer i = 10;
     }
 
 }
