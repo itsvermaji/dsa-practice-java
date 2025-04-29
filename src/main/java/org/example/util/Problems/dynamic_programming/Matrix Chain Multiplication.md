@@ -1,6 +1,80 @@
 Problem: [Matrix Chain Multiplication](https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1?itm_source=geeksforgeeks&itm_medium=article&itm_campaign=practice_card)
 
+### Submission
+```java
+class Solution {
+private static int inf = (int) 1e9;
 
+    static int recSolution(int [] arr, int l, int r) {
+        if(r - l == 1) return 0;
+        
+        int min = inf;
+        for(int k=l+1;k<r;k++) {
+            int tmp = recSolution(arr, l, k) + recSolution(arr, k, r) + 
+                arr[l] * arr[k] * arr[r];
+                
+            min = Math.min(min, tmp);
+        }
+        
+        return min;
+    }
+    
+    
+    static int memoSolution(int [] arr, int [][] memo, int l, int r) {
+        if(r - l == 1) return 0;
+        if(memo[l][r] != -1) return memo[l][r];
+        
+        int min = inf;
+        for(int k=l+1;k<r;k++) {
+            int tmp = recSolution(arr, l, k) + recSolution(arr, k, r) + 
+                arr[l] * arr[k] * arr[r];
+                
+            min = Math.min(min, tmp);
+        }
+        
+        return memo[l][r] = min;
+    }
+    
+    static int bottomUp(int [] arr) {
+        int n = arr.length;
+        int [][] tab = new int[n][n];
+        
+        for(int diff = 2; diff < n; diff++) {
+            for(int i=0;i<n - diff;i++) {
+                int j = i + diff;
+                // System.out.println(i + " " + j);
+                int min = inf;
+                for(int k = i+1;k<j;k++) {
+                    int tmp = tab[i][k] + tab[k][j] + arr[i] * arr[k] * arr[j];
+                    min = Math.min(min, tmp);
+                }
+                
+                tab[i][j] = min;
+            }
+            
+            // System.out.println();
+        }
+        
+        return tab[0][n-1];
+    }
+    
+    
+    static int matrixMultiplication(int arr[]) {
+        // code here
+        
+        // return recSolution(arr, 0, arr.length - 1);
+        /*
+        int [][] memo = new int[arr.length][arr.length];
+        for(int i=0;i<arr.length;i++) Arrays.fill(memo[i], -1);
+        return memoSolution(arr, memo, 0, arr.length - 1);
+        */
+        
+        return bottomUp(arr);
+    }
+}
+```
+
+### Submission
 ```java
 class Solution {
 private static int [][] memo;
@@ -77,3 +151,4 @@ private static int [][] memo;
         return bottomUp(arr);
     }
 }
+```
