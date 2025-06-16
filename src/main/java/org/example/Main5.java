@@ -23,7 +23,6 @@ public class Main5 {
     }
 
     public static void solve() {
-        Integer i = 10;
     }
 
 }
