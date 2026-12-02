@@ -1,5 +1,61 @@
 Problem: [Find the number of islands    ](https://www.geeksforgeeks.org/problems/find-the-number-of-islands/1)
 
+### Switch 2
+```java
+class Solution {
+
+    public void bfsUtil(char [][] grid, boolean[][] visited, int r, int c) {
+        int m = grid.length;
+        int n = grid[0].length;
+        Queue<int[]> queue = new ArrayDeque<>();
+        queue.add(new int[]{r, c});
+        visited[r][c] = true;
+
+        int [] rows = new int[]{-1, 0, 1, 0};
+        int [] cols = new int[]{0, 1, 0, -1};
+        while(!queue.isEmpty()) {
+            int r1 = queue.peek()[0];
+            int c1 = queue.remove()[1];
+
+            for(int idx=0;idx < 4;idx++) {
+                int a = r1 + rows[idx];
+                int b = c1 + cols[idx];
+
+                if((a >= 0 && b >= 0 && a < m && b < n) &&
+                        grid[a][b] == '1' &&
+                        !visited[a][b]
+                ) {
+                    queue.add(new int[]{a, b});
+                    visited[a][b] = true;
+                }
+            }
+        }
+    }
+
+    public int bfsApproach(char [][] grid) {
+        int m = grid.length;
+        int n = grid[0].length;
+        boolean [][] visited = new boolean[m][n];
+
+        int count = 0;
+        for(int r=0;r<m; r++) {
+            for(int c=0;c < n;c++) {
+                if(grid[r][c] == '1' && !visited[r][c]) {
+                    count++;
+                    bfsUtil(grid, visited, r, c);
+                }
+            }
+        }
+
+        return count;
+    }
+
+    public int numIslands(char[][] grid) {
+        return bfsApproach(grid);
+    }
+}
+```
+
 ### Attempt 2
 ```java
 class Solution {
